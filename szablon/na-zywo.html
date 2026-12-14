@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa funkcji: postęp</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{--granat:#0e1422;--limonka:#a3e635;--limonka-j:#ecfccb;--limonka-c:#4d7c0f;--szary:#5b6474;--jasny:#98a1b2;--linia:#e3e7ee;--tlo:#f7f8fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tlo);color:var(--granat);font:15px/1.5 "Plus Jakarta Sans",-apple-system,"Segoe UI",Roboto,sans-serif}
+.gora{background:#fff;border-bottom:1px solid var(--linia)}
+.gora-w{max-width:1200px;margin:0 auto;padding:22px 28px 18px;display:flex;align-items:flex-end;gap:20px}
+.gora h1{margin:0;font-size:26px;font-weight:800}
+.gora p{margin:2px 0 0;color:var(--szary)}
+.gora .stan{margin-left:auto;text-align:right;color:var(--szary);font-size:14px}
+.gora .stan b{display:block;color:var(--granat);font-size:16px}
+.pasek{height:4px;background:var(--linia)}.pasek i{display:block;height:100%;width:0;background:var(--limonka);transition:width .6s ease}
+main{max-width:1200px;margin:0 auto;padding:24px 28px 40px;display:grid;grid-template-columns:300px 1fr;gap:20px}
+.karta{background:#fff;border:1px solid var(--linia);border-radius:12px;padding:18px 20px}
+.karta h2{margin:0 0 12px;font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--szary)}
+ol.etapy{list-style:none;margin:0;padding:0}
+ol.etapy li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--linia)}
+ol.etapy li:last-child{border:0}
+ol.etapy .nr{width:26px;height:26px;flex:none;border-radius:50%;border:1.5px solid var(--linia);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--jasny);background:#fff}
+ol.etapy .opis b{display:block;font-weight:600;color:var(--jasny)}
+ol.etapy .opis span{font-size:13px;color:var(--jasny)}
+ol.etapy li.aktywny .nr{border-color:var(--granat);color:var(--granat)}
+ol.etapy li.aktywny .opis b{color:var(--granat)}
+ol.etapy li.aktywny .opis span{color:var(--szary)}
+ol.etapy li.gotowy .nr{background:var(--limonka);border-color:var(--limonka);color:var(--granat)}
+ol.etapy li.gotowy .opis b{color:var(--granat)}
+ol.etapy li.gotowy .opis span{color:var(--szary)}
+.prawa{display:grid;gap:20px;align-content:start}
+.liczby{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.liczba{background:#fff;border:1px solid var(--linia);border-radius:12px;padding:14px 16px}
+.liczba b{display:block;font-size:28px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.liczba span{font-size:13px;color:var(--szary)}
+.dwie{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+ul.kroki{list-style:none;margin:0;padding:0;max-height:330px;overflow:hidden}
+ul.kroki li{display:flex;gap:12px;padding:6px 0;border-bottom:1px solid #f0f2f6;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ul.kroki li time{color:var(--jasny);font-variant-numeric:tabular-nums;flex:none}
+ul.kroki li .t{overflow:hidden;text-overflow:ellipsis}
+ul.kroki li.slaby .t{color:var(--jasny)}
+ul.kroki li.wazny .t{font-weight:600}
+ul.kroki li.nowy{animation:wjazd .3s ease}
+@keyframes wjazd{from{opacity:0}to{opacity:1}}
+ul.konektory{list-style:none;margin:0;padding:0}
+ul.konektory li{padding:8px 0;border-bottom:1px solid var(--linia);display:flex;align-items:center;gap:10px;font-weight:600}
+ul.konektory li:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--limonka-c)}
+ul.konektory li:last-child{border:0}
+.brak{color:var(--jasny);font-size:14px}
+.zrzuty{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.zrzuty img{width:100%;height:100px;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--linia);display:block;animation:wjazd .4s}
+.gotowe{display:none;max-width:1200px;margin:18px auto 0;padding:0 28px}
+.gotowe div{background:var(--limonka-j);border:1px solid #bef264;border-radius:12px;padding:16px 20px;display:flex;align-items:center;gap:16px}
+.gotowe b{font-size:17px}.gotowe span{color:var(--szary)}
+.gotowe a{margin-left:auto;background:var(--granat);color:#fff;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:8px}
+.gotowe.widoczne{display:block}
+@media(max-width:900px){main{grid-template-columns:1fr}.liczby{grid-template-columns:repeat(2,1fr)}.dwie{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="gora">
+  <div class="gora-w">
+    <div><h1 id="domena">Mapa funkcji</h1><p>Mapa funkcji i specyfikacja aplikacji</p></div>
+    <div class="stan"><b id="stan">Start</b><span id="stan-pod">etap 0 z 6</span></div>
+  </div>
+  <div class="pasek"><i id="pasek"></i></div>
+</div>
+<div class="gotowe" id="gotowe"><div><b>Raport gotowy</b><span id="gotowe-opis"></span><a id="gotowe-link" href="raport.html">Otwórz raport</a></div></div>
+<main>
+  <section class="karta"><h2>Etapy</h2><ol class="etapy" id="etapy"></ol></section>
+  <div class="prawa">
+    <div class="liczby" id="liczby"></div>
+    <div class="dwie">
+      <section class="karta"><h2>Ostatnie kroki</h2><ul class="kroki" id="kroki"></ul></section>
+      <section class="karta"><h2>Konektory Claude</h2><ul class="konektory" id="konektory"><li class="brak" style="font-weight:400">jeszcze nie sprawdzone</li></ul></section>
+    </div>
+    <section class="karta"><h2>Zrzuty produktu</h2><div class="zrzuty" id="zrzuty"><span class="brak">pojawią się po przeczytaniu stron</span></div></section>
+  </div>
+</main>
+<script>
+const ETAPY=[["mapa","Mapa strony"],["wybor","Wybór stron"],["czytanie","Czytanie stron"],["konektory","Konektory Claude"],["zrzuty","Zrzuty produktu"],["raport","Raport"]];
+const LICZBY=[["adresy","adresów w mapie strony"],["strony","stron do przeczytania"],["funkcje","funkcji"],["konektory","konektorów"],["zrzuty","zrzutów"]];
+const PODPIS={mapa:z=>`${fmt(z.adresy||0)} adresów`,wybor:z=>`${fmt(z.strony||0)} stron`,czytanie:z=>`${fmt(z.funkcje||0)} funkcji`,
+  konektory:z=>`${fmt(z.konektory||0)} znalezionych`,zrzuty:z=>`${fmt(z.zrzuty||0)} obrazów`,raport:()=>"specyfikacja i raport HTML"};
+const stan={cel:{},pokazane:{},etap:-1,przerobione:0,kolejka:[]};
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString("pl-PL");
+$("etapy").innerHTML=ETAPY.map(([k,n],i)=>`<li id="e-${k}"><div class="nr">${i+1}</div><div class="opis"><b>${n}</b><span id="p-${k}">czeka</span></div></li>`).join("");
+$("liczby").innerHTML=LICZBY.map(([k,n])=>`<div class="liczba"><b id="l-${k}">0</b><span>${n}</span></div>`).join("");
+function ustawEtap(i){
+  if(i<0||i<=stan.etap)return;
+  ETAPY.forEach(([k],j)=>{const el=$("e-"+k);el.classList.toggle("gotowy",j<i);el.classList.toggle("aktywny",j===i);
+    if(j<i&&$("p-"+k).textContent==="czeka")$("p-"+k).textContent="gotowe"});
+  stan.etap=i;$("stan").textContent=ETAPY[i][1];$("stan-pod").textContent=`etap ${i+1} z 6`;
+  $("pasek").style.width=(i/6*100)+"%";
+}
+function odswiezPodpisy(){ETAPY.forEach(([k],j)=>{if(j<=stan.etap)$("p-"+k).textContent=PODPIS[k](stan.cel)})}
+setInterval(()=>{for(const [k] of LICZBY){const c=stan.cel[k]||0,b=stan.pokazane[k]||0;if(b!==c){
+  const d=(c-b)/5,n=b+(d>0?Math.ceil(d):Math.floor(d));stan.pokazane[k]=n;$("l-"+k).textContent=fmt(n)}}},60);
+function krok(tekst,klasa){
+  const ul=$("kroki"),li=document.createElement("li");li.className="nowy "+(klasa||"");
+  li.innerHTML=`<time>${new Date().toTimeString().slice(0,8)}</time><span class="t"></span>`;li.querySelector(".t").textContent=tekst;
+  ul.prepend(li);while(ul.children.length>14)ul.removeChild(ul.lastChild);
+}
+function pokaz(z){
+  if(z.etap==="start"){$("domena").textContent=(z.adres||"").replace(/^https?:\/\//,"").replace(/\/$/,"");krok(z.tekst,"wazny");return}
+  if(z.etap==="koniec"){
+    ETAPY.forEach(([k])=>{$("e-"+k).classList.remove("aktywny");$("e-"+k).classList.add("gotowy")});stan.etap=5;odswiezPodpisy();
+    $("pasek").style.width="100%";$("stan").textContent="Gotowe";$("stan-pod").textContent="6 z 6 etapów";krok(z.tekst,"wazny");
+    $("gotowe-opis").textContent=`${fmt(stan.cel.funkcje||0)} funkcji · ${fmt(stan.cel.konektory||0)} konektorów · ${fmt(stan.cel.zrzuty||0)} zrzutów`;
+    if(z.raport)$("gotowe-link").href=z.raport;$("gotowe").classList.add("widoczne");return;
+  }
+  ustawEtap(ETAPY.findIndex(x=>x[0]===z.etap));
+  for(const [k,v] of Object.entries(z.licz||{}))stan.cel[k]=(stan.cel[k]||0)+v;
+  for(const [k,v] of Object.entries(z.ustaw||{}))stan.cel[k]=v;
+  odswiezPodpisy();krok(z.tekst,z.klasa);
+  if(z.konektor){const ul=$("konektory"),b=ul.querySelector(".brak");if(b)b.remove();const li=document.createElement("li");li.textContent=z.konektor;ul.appendChild(li)}
+  if(z.obraz){const box=$("zrzuty"),b=box.querySelector(".brak");if(b)b.remove();const img=document.createElement("img");img.src=z.obraz;img.alt="";box.appendChild(img)}
+}
+(function petla(){if(stan.kolejka.length)pokaz(stan.kolejka.shift());setTimeout(petla,stan.kolejka.length>40?40:stan.kolejka.length>10?100:250)})();
+function wczytaj(){
+  const s=document.createElement("script");s.src="postep.js?t="+Date.now();
+  s.onload=()=>{const z=window.POSTEP||[];if(z.length>stan.przerobione){stan.kolejka.push(...z.slice(stan.przerobione));stan.przerobione=z.length}s.remove()};
+  s.onerror=()=>s.remove();document.body.appendChild(s);
+}
+wczytaj();setInterval(wczytaj,1000);
+</script>
+</body>
+</html>

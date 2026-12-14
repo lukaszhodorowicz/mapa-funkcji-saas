@@ -1,0 +1,11 @@
+# wyniki skilla: katalogi mapa-<nazwa>/ powstają w folderze, w którym uruchamiasz Claude Code
+mapa-*/
+
+# Python
+__pycache__/
+*.pyc
+
+# kopie i pliki systemowe
+*.bak*
+.DS_Store
+.env

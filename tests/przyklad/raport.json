@@ -1,0 +1,36 @@
+{
+  "aplikacja": "Moja Lista",
+  "produkt": "ExampleApp",
+  "adres": "https://example.com",
+  "data": "2026-12-14",
+  "po_co": "Prosta lista zadań na jeden dzień. Dane przykładowe do testu skryptu raport.py.",
+  "konektory": [
+    {"usluga": "Kalendarz", "nazwa": "Google Calendar", "adres": "https://claude.com/marketplace/connectors/google-calendar",
+     "po_co": "Zadania z godziną trafiają do kalendarza.", "status": "opcjonalny", "uwaga": ""}
+  ],
+  "funkcje": [
+    {"obszar": "Zadania", "nazwa": "Dodawanie zadania", "opis": "Jedno pole dodaje zadanie do listy.", "plan": "wszystkie",
+     "zrodla": [1], "wersja": "musi",
+     "zachowanie": {"wejscie": "Nazwa zadania.", "dzieje_sie": "Zadanie pojawia się na liście.", "pusto": "Napis „Brak zadań”.", "blad": "Pusta nazwa: komunikat „Wpisz nazwę”."}},
+    {"obszar": "Dane", "nazwa": "Eksport i import", "opis": "Kopia listy w pliku JSON.", "plan": "wszystkie",
+     "zrodla": [], "wersja": "musi",
+     "zachowanie": {"wejscie": "Przycisk „Eksportuj”.", "dzieje_sie": "Pobiera plik z listą.", "pusto": "Pusty plik z nagłówkiem.", "blad": "Zły plik przy imporcie: komunikat."}},
+    {"obszar": "Współpraca", "nazwa": "Wspólne listy", "opis": "Kilka osób na jednej liście.", "plan": "płatny",
+     "zrodla": [1], "wersja": "poza", "powod": "Aplikacja z artefaktu nie ma serwera z kontami."}
+  ],
+  "ekrany": [
+    {"nazwa": "Lista", "po_co": "Zadania na dziś.", "uklad": "Pole u góry, lista pod nim.",
+     "elementy": ["pole „Nowe zadanie”", "lista zadań"], "klikniecia": ["Enter → dodaje zadanie"],
+     "pusto": "„Brak zadań.”", "przejscia": "ekran startowy", "wlasna_propozycja": false}
+  ],
+  "dane": [
+    {"rzecz": "Zadanie", "gdzie": "zapis osobisty", "pola": ["nazwa", "termin"],
+     "przyklady": [{"nazwa": "Kupić mleko", "termin": "dziś"}, {"nazwa": "Zadzwonić do biura", "termin": "jutro 9:00"}]}
+  ],
+  "zgody": [],
+  "pelny_dostep": false,
+  "wyglad": "Jasne tło, duże napisy.",
+  "sprzecznosci": [],
+  "prompt": "Zbuduj mi aplikację o nazwie „Moja Lista”. Chcę ją potem zainstalować jako aplikację na komputerze (Install as app).",
+  "zrodla": [{"n": 1, "adres": "https://example.com/features", "pusta": false}]
+}
